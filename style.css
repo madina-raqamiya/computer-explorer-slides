@@ -41,3 +41,28 @@ html, body {
   background: rgba(10,26,51,0.72); color: #cfe4ff;
   font: 500 12px/1.4 system-ui, sans-serif; pointer-events: none;
 }
+
+/* --- elements added on top of her slides (nothing drawn is covered) --- */
+.namein {
+  position: absolute; background: transparent; border: 0; outline: 0;
+  color: #ffffff; font: 800 calc(var(--fw, 360px) * 0.027) / 1.2 system-ui, "Segoe UI", Tahoma, sans-serif;
+  text-align: right; direction: rtl; padding: 0 9% 0 3%; caret-color: #ffffff;
+  text-shadow: 0 1px 3px rgba(10,30,60,.55); box-sizing: border-box; border-radius: 999px;
+  transition: background .15s ease;
+}
+.addedtile {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #4a86d8 0%, #2b5f9e 100%);
+  border: 2px solid rgba(255,255,255,.55); border-radius: 14px / 42%;
+  color: #fff; font: 800 calc(var(--fw, 360px) * 0.019) / 1.1 system-ui, "Segoe UI", Tahoma, sans-serif;
+  box-shadow: 0 3px 8px rgba(10,30,70,.28); letter-spacing: .2px;
+}
+.addbtn {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  background: #ffffff; color: #12345c; border: 3px solid #7fb2e5; border-radius: 14px;
+  font: 800 calc(var(--fw, 360px) * 0.019) / 1.1 system-ui, "Segoe UI", Tahoma, sans-serif;
+  box-shadow: 0 3px 10px rgba(20,50,100,.18); cursor: pointer; padding: 0 4px;
+}
+.addbtn:active { background: #eaf3ff; }
+
+.namein:focus, .namein.has { background: rgba(140,175,212,0.97); }

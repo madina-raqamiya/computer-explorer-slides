@@ -58,12 +58,13 @@
 
     /* ===== quiz 1 — lesson 1 matching (1366x768) ===== */
     { id: 'q1', kind: 'match', src: 'image-26929b2c.jpg', w: 1376, h: 768,
-      key: ['Keyboard', 'Scanner', 'CPU', 'Mouse'],
+      key: ['Keyboard', 'Monitor', 'CPU', 'Mouse'],
       tiles: [
         { key: 'Scanner',  label: 'Scanner',  r: R(6.4, 27.7, 33.4, 9.2) },
         { key: 'Keyboard', label: 'Keyboard', r: R(6.4, 41.4, 33.4, 9.2) },
         { key: 'CPU',      label: 'CPU',      r: R(6.4, 54.4, 33.4, 9.4) },
-        { key: 'Mouse',    label: 'Mouse',    r: R(6.4, 67.7, 33.4, 9.4) }
+        { key: 'Mouse',    label: 'Mouse',    r: R(6.4, 67.7, 33.4, 9.4) },
+        { key: 'Monitor',  label: 'Monitor',  r: R(6.4, 79.6, 33.4, 8.6), added: true }
       ],
       slots: [
         { r: R(44.3, 32.4, 46.2, 6.0) }, { r: R(44.3, 46.0, 46.2, 6.0) },
@@ -134,6 +135,37 @@
     if (!state.q[id]) state.q[id] = { sel: {}, pairs: {}, graded: false, ok: {} };
     return state.q[id];
   }
+
+  /* ---------- sound: unlocked on the first tap, like the older app ---------- */
+  var AC = null;
+  function unlockAudio() {
+    try {
+      if (!AC) { var C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); }
+      if (AC && AC.state === 'suspended') { AC.resume(); }
+    } catch (e) {}
+  }
+  document.addEventListener('pointerdown', unlockAudio, { passive: true });
+  document.addEventListener('touchstart', unlockAudio, { passive: true });
+  document.addEventListener('click', unlockAudio, { passive: true });
+
+  function beep(seq, type, vol) {
+    if (!AC) { unlockAudio(); }
+    if (!AC) return false;
+    var t0 = AC.currentTime + 0.01;
+    seq.forEach(function (n) {
+      var o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(n[0], t0 + n[2]);
+      g.gain.setValueAtTime(0.0001, t0 + n[2]);
+      g.gain.exponentialRampToValueAtTime(vol || 0.22, t0 + n[2] + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[2] + n[1]);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t0 + n[2]); o.stop(t0 + n[2] + n[1] + 0.03);
+    });
+    return true;
+  }
+  function playRight() { return beep([[784, 0.12, 0], [1046, 0.18, 0.11]], 'sine', 0.25); }
+  function playWrong() { return beep([[196, 0.18, 0], [147, 0.26, 0.13]], 'triangle', 0.22); }
 
   var elImg = document.getElementById('slide');
   var elFrame = document.getElementById('frame');
@@ -261,6 +293,10 @@
         }
       });
       s.tiles.forEach(function (t) {
+        if (t.added) {
+          var vt = rect(t.r, 'addedtile', '\u0627\u0644\u0634\u0627\u0634\u0629 (Monitor)');
+          elMarks.appendChild(vt);
+        }
         elHot.appendChild(hotspot(t.r, function () {
           if (sp.graded) return;
           if (sp.pending === null || sp.pending === undefined) return;
@@ -269,6 +305,33 @@
           render();
         }));
       });
+    }
+
+    if (s.id === 'login') {
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.id = 'nameIn';
+      inp.setAttribute('autocomplete', 'off');
+      inp.setAttribute('spellcheck', 'false');
+      inp.setAttribute('aria-label', '\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645');
+      inp.className = 'namein';
+      inp.style.left = '33.0%'; inp.style.top = '39.6%';
+      inp.style.width = '34.0%'; inp.style.height = '11.4%';
+      inp.value = state.name || '';
+      inp.addEventListener('input', function () { state.name = inp.value; inp.classList.toggle('has', !!inp.value); });
+      if (inp.value) inp.classList.add('has');
+      elHot.appendChild(inp);
+    }
+
+    if (s.id === 'content') {
+      var cb = document.createElement('button');
+      cb.type = 'button';
+      cb.className = 'addbtn';
+      cb.textContent = '\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u0623\u0648\u0644';
+      cb.style.left = '62%'; cb.style.top = '86.2%';
+      cb.style.width = '28%'; cb.style.height = '7.6%';
+      cb.addEventListener('click', function (e) { e.preventDefault(); go('ch1'); });
+      elHot.appendChild(cb);
     }
 
     if (s.nav) {
@@ -292,8 +355,16 @@
       st.graded = true;
       st.pending = null;
     }
+    var allRight = true;
+    if (s.kind === 'tf') {
+      s.rows.forEach(function (_, i) { if (st.sel[i] !== s.key[i]) allRight = false; });
+    } else if (s.kind === 'mcq') {
+      s.key.forEach(function (k, i) { if (st.sel[i] !== k) allRight = false; });
+    } else if (s.kind === 'match') {
+      s.slots.forEach(function (_, i) { if (st.pairs[i] !== s.key[i]) allRight = false; });
+    }
     render();
-    if (s.kind === 'tf' && !Object.keys(st.sel).length) return;
+    if (allRight) playRight(); else playWrong();
   }
 
   window.addEventListener('resize', function () { layout(BY[state.cur]); });
