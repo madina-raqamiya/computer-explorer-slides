@@ -25,6 +25,13 @@
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      try {
+        if (sessionStorage.getItem('sw-reloaded') === '1') return;
+        sessionStorage.setItem('sw-reloaded', '1');
+      } catch (err) {}
+      location.reload();
+    });
   });
 }
 document.addEventListener('gesturestart', function (e) { e.preventDefault(); });

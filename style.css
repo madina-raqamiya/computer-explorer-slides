@@ -49,6 +49,8 @@ html, body {
   text-align: right; direction: rtl; padding: 0 9% 0 3%; caret-color: #ffffff;
   text-shadow: 0 1px 3px rgba(10,30,60,.55); box-sizing: border-box; border-radius: 999px;
   transition: background .15s ease;
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+  touch-action: auto; pointer-events: auto; -webkit-appearance: none; appearance: none;
 }
 .addedtile {
   position: absolute; display: flex; align-items: center; justify-content: center;
