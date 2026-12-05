@@ -7,8 +7,8 @@
 
   /* ---------- shared navigation strips (measured per image) ---------- */
   var NAV_A = { /* lesson 1 + 2 : 1365x768 */
-    next: R(3.4, 94.0, 5.3, 6.0), home: R(41.3, 94.0, 17.7, 6.0),
-    quiz: R(60.9, 94.0, 9.3, 6.0), prev: R(92.5, 94.0, 6.5, 6.0)
+    next: R(0.6, 93.4, 10.6, 6.6), quiz: R(42.6, 93.4, 15.2, 6.6),
+    home: R(57.9, 93.4, 18.4, 6.6), prev: R(76.4, 93.4, 19.2, 6.6)
   };
 
   var SLIDES = [
@@ -26,13 +26,13 @@
     ]},
 
     { id: 'l1', src: 'image-f2352b71.jpg', w: 1365, h: 768, hs: [
-      { r: NAV_A.next, a: 'go:l2' }, { r: NAV_A.home, a: 'go:content' },
-      { r: NAV_A.quiz, a: 'go:q1' }, { r: NAV_A.prev, a: 'go:content' }
+      { r: NAV_A.next, a: 'go:l2' }, { r: NAV_A.quiz, a: 'go:q1' },
+      { r: NAV_A.home, a: 'go:content' }, { r: NAV_A.prev, a: 'go:content' }
     ]},
 
     { id: 'l2', src: 'image-92766b89.jpg', w: 1365, h: 768, hs: [
-      { r: NAV_A.next, a: 'go:l3' }, { r: NAV_A.home, a: 'go:content' },
-      { r: NAV_A.quiz, a: 'go:q2' }, { r: NAV_A.prev, a: 'go:l1' }
+      { r: NAV_A.next, a: 'go:l3' }, { r: NAV_A.quiz, a: 'go:q2' },
+      { r: NAV_A.home, a: 'go:content' }, { r: NAV_A.prev, a: 'go:l1' }
     ]},
 
     { id: 'l3', src: 'image-4333bee3.jpg', w: 1000, h: 563, hs: [
@@ -70,24 +70,24 @@
         { r: R(44.3, 32.4, 46.2, 6.0) }, { r: R(44.3, 46.0, 46.2, 6.0) },
         { r: R(44.3, 59.4, 46.2, 6.0) }, { r: R(44.3, 72.7, 46.2, 6.0) }
       ],
-      nav: { next: R(7.8, 91.5, 5.4, 7.0), check: R(23.2, 91.5, 13.2, 7.0),
-             home: R(36.6, 91.5, 22.4, 7.0), prev: R(85.6, 91.5, 5.8, 7.0) },
+      nav: { next: R(7.0, 91.5, 13.0, 7.0), check: R(23.2, 91.5, 13.2, 7.0),
+             home: R(36.6, 91.5, 22.4, 7.0), prev: R(84.0, 91.5, 11.0, 7.0) },
       navA: { next: 'go:l2', check: 'check', home: 'go:content', prev: 'go:l1' } },
 
     /* ===== quiz 2 — lesson 2 true/false (1344x756) ===== */
     { id: 'q2', kind: 'tf', src: 'image-0333a08d.jpg', w: 1344, h: 756,
       key: [1, 0, 1, 1], rows: [34.7, 49.2, 63.8, 78.3],
       trueR: R(21.0, 0, 5.1, 6.7), falseR: R(11.9, 0, 5.6, 6.7),
-      nav: { next: R(4.2, 91.2, 5.9, 5.9), check: R(41.5, 91.2, 15.5, 5.9),
-             home: R(63.2, 91.2, 20.5, 5.9), prev: R(87.0, 91.2, 6.2, 5.9) },
+      nav: { next: R(3.0, 91.2, 10.0, 5.9), check: R(41.5, 91.2, 15.5, 5.9),
+             home: R(63.2, 91.2, 20.5, 5.9), prev: R(86.0, 91.2, 9.0, 5.9) },
       navA: { next: 'go:l3', check: 'check', home: 'go:content', prev: 'go:l2' } },
 
     /* ===== quiz 3 — lesson 3 true/false (1280x714) ===== */
     { id: 'q3', kind: 'tf', src: 'image-e551b959.jpg', w: 1280, h: 714,
       key: [1, 1, 0, 1], rows: [34.9, 48.2, 61.1, 74.1],
       trueR: R(20.9, 0, 5.3, 6.6), falseR: R(11.1, 0, 5.7, 6.6),
-      nav: { next: R(8.2, 90.8, 5.0, 6.6), check: R(23.5, 90.8, 13.2, 6.6),
-             home: R(37.8, 90.8, 19.7, 6.6), prev: R(84.3, 90.8, 5.0, 6.6) },
+      nav: { next: R(7.0, 90.8, 10.0, 6.6), check: R(23.5, 90.8, 13.2, 6.6),
+             home: R(37.8, 90.8, 19.7, 6.6), prev: R(83.0, 90.8, 10.0, 6.6) },
       navA: { next: 'go:l4', check: 'check', home: 'go:content', prev: 'go:l3' } },
 
     /* ===== quiz 4 — chapter 4 multiple choice (1280x714) ===== */
@@ -97,8 +97,8 @@
         [R(49.2, 31.9, 39.6, 8.1), R(7.4, 31.9, 39.7, 8.1), R(49.2, 44.1, 39.6, 8.1), R(7.4, 44.1, 39.7, 8.1)],
         [R(49.2, 63.2, 39.6, 8.1), R(7.4, 63.2, 39.7, 8.1), R(49.2, 75.5, 39.6, 8.1), R(7.4, 75.5, 39.7, 8.1)]
       ],
-      nav: { next: R(2.4, 87.8, 16.3, 7.2), check: R(56.2, 87.8, 24.4, 7.2),
-             home: R(20.3, 87.8, 19.2, 7.2), prev: R(81.2, 87.8, 17.1, 7.2) },
+      nav: { next: R(1.0, 87.8, 18.0, 7.2), check: R(56.2, 87.8, 24.4, 7.2),
+             home: R(20.3, 87.8, 19.2, 7.2), prev: R(80.7, 87.8, 18.3, 7.2) },
       navA: { next: 'go:l5', check: 'check', home: 'go:content', prev: 'go:l4' } },
 
     /* ===== quiz 5 — lesson 5 matching (1374x768) ===== */
@@ -115,16 +115,16 @@
         { r: R(50.7, 49.3, 10.8, 10.6) }, { r: R(50.7, 63.6, 10.8, 10.6) }
       ],
       nav: { next: R(2.6, 89.8, 21.0, 6.6), check: R(40.6, 89.8, 16.6, 6.6),
-             home: R(2.6, 89.8, 21.0, 6.6), prev: R(82.2, 89.8, 11.8, 6.6) },
+             home: R(2.6, 89.8, 21.0, 6.6), prev: R(81.0, 89.8, 14.0, 6.6) },
       navA: { next: 'go:content', check: 'check', home: 'go:content', prev: 'go:l5' } },
 
     /* ===== chapter 1 test — true/false (1376x768) ===== */
     { id: 'ch1', kind: 'tf', src: 'image-9a00685c.jpg', w: 1376, h: 768,
       key: [1, 0, 1, 0], rows: [36.6, 49.4, 62.0, 74.8],
       trueR: R(20.7, 0, 5.3, 6.4), falseR: R(11.9, 0, 5.6, 6.4),
-      nav: { next: R(7.6, 91.3, 5.4, 7.0), check: R(23.2, 91.3, 13.3, 7.0),
-             home: R(36.7, 91.3, 22.3, 7.0), prev: R(85.6, 91.3, 5.8, 7.0) },
-      navA: { next: 'go:content', check: 'check', home: 'go:content', prev: 'go:content' } }
+      nav: { next: R(7.0, 91.3, 10.0, 7.0), check: R(23.2, 91.3, 13.3, 7.0),
+             home: R(36.7, 91.3, 22.3, 7.0), prev: R(84.0, 91.3, 11.0, 7.0) },
+      navA: { next: 'go:content', check: 'check', home: 'go:content', prev: 'go:l5' } }
   ];
 
   var BY = {};
