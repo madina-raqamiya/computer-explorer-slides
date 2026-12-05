@@ -1,4 +1,4 @@
-var C = 'slides-v4';
+var C = 'slides-v5';
 var ASSETS = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.json',
   'image-00721d64.jpg',
